@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WordPop</string>
+    <string name="cd_app_mascot">WordPop smiling book mascot</string>
+    <string name="cd_language_button">Change language code</string>
+    <string name="cd_star_counter">Collected stars count</string>
+    <string name="cd_hero_banner">Colorful storybook landscape banner</string>
+    <string name="cd_empty_stickers">Cute owl with magnifying glass looking at stickers</string>
+    <string name="cd_quiz_banner">Happy fox surrounded by balloons and stars</string>
+    <string name="cd_listen_word">Listen to word pronunciation</string>
+    <string name="cd_favorite_word">Toggle favorite sticker</string>
+    <string name="cd_clear_search">Clear search text</string>
+    <string name="cd_close_sheet">Close popup</string>
+    <string name="cd_more_info">Open full word card</string>
+    <string name="cd_word_of_day">Open Word of the Day</string>
+</resources>

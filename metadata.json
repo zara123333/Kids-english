@@ -1,0 +1,8 @@
+{
+  "name": "Remix WordPop",
+  "description": "A playful offline English fun words dictionary for kids with one-line meanings, universal language codes, voice pronunciation, colorful animations, and mini quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
