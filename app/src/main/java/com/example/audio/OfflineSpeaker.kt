@@ -53,10 +53,24 @@ class OfflineSpeaker(context: Context) : TextToSpeech.OnInitListener {
         runCatching {
             val requested = Locale.forLanguageTag(localeTag)
             val availability = engine.isLanguageAvailable(requested)
-            if (availability >= TextToSpeech.LANG_AVAILABLE) {
-                engine.language = requested
+            val targetLocale = if (availability >= TextToSpeech.LANG_AVAILABLE) {
+                requested
             } else {
-                engine.language = Locale.US
+                Locale.US
+            }
+            engine.language = targetLocale
+            // Strictly prefer an installed offline voice so speech never uses or stalls on network.
+            val offlineVoice = runCatching {
+                engine.voices?.firstOrNull { voice ->
+                    !voice.isNetworkConnectionRequired &&
+                        voice.locale.language.equals(targetLocale.language, ignoreCase = true)
+                } ?: engine.voices?.firstOrNull { voice ->
+                    !voice.isNetworkConnectionRequired &&
+                        voice.locale.language.equals(Locale.US.language, ignoreCase = true)
+                }
+            }.getOrNull()
+            if (offlineVoice != null) {
+                engine.voice = offlineVoice
             }
             _speakingWordId.value = wordId
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, wordId)
